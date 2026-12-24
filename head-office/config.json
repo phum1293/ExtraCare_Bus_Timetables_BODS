@@ -1,0 +1,33 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMPTDAT",
+      "atco": "43000008901",
+      "name": "Ebro Crescent (towards Coventry, Arena Park)"
+    },
+    {
+      "code": "NWMDTWTJ",
+      "atco": "43000044101",
+      "name": "Princethorpe Way (towards Willenhall, Warwickshire Shopping Park, Rugby)"
+    },
+    {
+      "code": "NWMDWAMD",
+      "atco": "43000045401",
+      "name": "Hunters Close (towards Coventry, Longford)"
+    },
+    {
+      "code": "NWMTMJWA",
+      "atco": "43000045402",
+      "name": "Hunters Close (towards Rugby, University of Warwick, Westwood Business Park)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "National Express Coventry",
+    "Stagecoach",
+    "Diamond Bus"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
