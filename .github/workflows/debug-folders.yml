@@ -1,0 +1,38 @@
+name: Debug folders
+
+on:
+  workflow_dispatch:
+    inputs:
+      folders:
+        description: "Folder names separated by spaces, e.g. hagley-road longbridge"
+        required: true
+        default: "hagley-road longbridge"
+      days:
+        description: "How many days to fetch"
+        required: true
+        default: "3"
+
+permissions:
+  contents: read              # read-only: this workflow never commits anything
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the debug script on each folder
+        env:
+          BODS_API_KEY: ${{ secrets.BODS_API_KEY }}
+          FOLDERS: ${{ inputs.folders }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
+          for folder in $FOLDERS; do
+            echo ""
+            echo "=================== $folder ==================="
+            python bods_timetables_debug.py --config "$folder/config.json" --days "$DAYS" --out "/tmp/$folder.js" || echo "FAILED: $folder"
+          done
