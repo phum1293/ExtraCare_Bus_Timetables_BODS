@@ -267,6 +267,7 @@ def main():
         if not v: print("!! no ATCO code found for",c,"- add \"atco\" in config.json"); continue
         atco[v]=c
     wanted=set(atco)
+    print('Looking for stops:',', '.join('%s=%s'%(c,a) for a,c in atco.items()))
     files=[]
     if a.offline:
         for fn in sorted(os.listdir(a.offline)):
@@ -283,11 +284,15 @@ def main():
             files.append((str(d.get("id")),data))
     start=dt.date.fromisoformat(a.start) if a.start else dt.date.today()
     dates=[start+dt.timedelta(i) for i in range(a.days)]
-    recs={}
+    recs={}; nfiles=0; nxml=0; nres=0
     for fn,data in files:
+        nfiles+=1
         for name,xml in xml_blobs(data):
+            nxml+=1
             try: res,_=parse_file(xml,wanted)
             except Exception as e: print("  could not read",fn,name,e); continue
+            nres+=len(res)
+            if res: print('  stop calls found in',fn,name[:40],':',len(res))
             for at,line,dest,prof,per,depart in res:
                 for d in dates:
                     if per[0] and d<per[0]: continue
@@ -305,6 +310,7 @@ def main():
                             s=depart; ov=False; day=d
                         hh,mm=s//3600,(s%3600)//60
                         recs[(atco[at],line,dest,day.isoformat(),f"{hh:02d}:{mm:02d}",ov)]=1
+    print("Checked %d download(s), %d XML file(s); %d stop calls matched your stops before date filtering."%(nfiles,nxml,nres))
     rows=[dict(code=k[0],route=k[1],destination=k[2],date=k[3],time=k[4],overnight=k[5]) for k in sorted(recs,key=lambda k:(k[3],k[4],k[0],k[1]))]
     meta=dict(generated=dt.datetime.now().isoformat(timespec="minutes"),from_=dates[0].isoformat(),to=dates[-1].isoformat(),count=len(rows))
     with open(a.out,"w",encoding="utf-8") as f: f.write("window.BODS_DATA="+json.dumps(dict(meta=meta,records=rows),separators=(",",":"))+";\n")
