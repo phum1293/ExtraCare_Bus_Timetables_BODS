@@ -14,9 +14,11 @@
   ],
   "search": [
     "West Midlands Bus",
+    "National Express",
+    "Travel West Midlands",
     "Diamond Bus",
     "Rotala"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": [TNXB]
 }
