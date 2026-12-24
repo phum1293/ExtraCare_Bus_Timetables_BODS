@@ -2,53 +2,80 @@ name: Update bus times
 
 on:
   schedule:
-    - cron: "30 3 * * *"      # every day at 03:30 UTC (03:30 UK time in winter, 04:30 in summer)
+    - cron: "30 3 * * *"      # every day at 03:30 UTC
   workflow_dispatch:           # lets you press a "Run workflow" button by hand
 
 permissions:
-  contents: write              # lets the workflow commit the new bods_data.js files
+  contents: write
 
 concurrency:
   group: update-bus-times
   cancel-in-progress: false
 
 jobs:
-  update:
+  list:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      folders: ${{ steps.f.outputs.folders }}
     steps:
       - uses: actions/checkout@v4
+      - name: List the location folders
+        id: f
+        run: |
+          folders=$(for s in */bods_timetables.py; do dirname "$s"; done | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          echo "$folders"
+          echo "folders=$folders" >> "$GITHUB_OUTPUT"
 
+  fetch:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false         # one folder failing does not stop the others
+      max-parallel: 19
+      matrix:
+        folder: ${{ fromJson(needs.list.outputs.folders) }}
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Fetch BODS data for every location folder
+      - name: Fetch BODS data for ${{ matrix.folder }}
         env:
           BODS_API_KEY: ${{ secrets.BODS_API_KEY }}
+        working-directory: ${{ matrix.folder }}
         run: |
           if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
-          failed=0
-          for script in */bods_timetables.py; do
-            dir=$(dirname "$script")
-            echo "=== $dir ==="
-            (cd "$dir" && python bods_timetables.py --config config.json --days 3) || { echo "FAILED: $dir"; failed=1; }
-          done
-          exit $failed
+          python bods_timetables.py --config config.json --days 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-${{ matrix.folder }}
+          path: ${{ matrix.folder }}/bods_data.js
+          retention-days: 1
 
+  publish:
+    needs: [list, fetch]
+    if: always() && needs.list.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: data-*
+          path: /tmp/gen
       - name: Commit and push changes
-        if: always()
         run: |
           git config user.name "bus-times-bot"
           git config user.email "bus-times-bot@users.noreply.github.com"
-          # keep a copy of the freshly made data files
-          rm -rf /tmp/gen && mkdir /tmp/gen
-          for f in */bods_data.js; do mkdir -p "/tmp/gen/$(dirname "$f")"; cp "$f" "/tmp/gen/$f"; done
+          ls /tmp/gen || { echo "No data files were produced."; exit 1; }
           for attempt in 1 2 3; do
-            # start again from the latest version on GitHub, then lay our fresh data files on top
             git fetch origin main
             git reset --hard origin/main
-            cp -r /tmp/gen/. .
+            for d in /tmp/gen/data-*; do
+              folder="${d##*/data-}"
+              if [ -d "$folder" ] && [ -f "$d/bods_data.js" ]; then cp "$d/bods_data.js" "$folder/bods_data.js"; fi
+            done
             git add -- "*/bods_data.js"
             if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
             git commit -m "Update bus data $(date -u +'%Y-%m-%d %H:%M UTC')"
