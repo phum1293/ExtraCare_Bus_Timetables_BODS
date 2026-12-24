@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Earlsdon Park Bus Departures</title>
+
+<style>
+
+*{
+    box-sizing:border-box
+}
+
+html,body{
+    margin:0;
+    min-height:100%;
+    width:100%
+}
+
+body{
+    font-family:Calibri,Arial,Helvetica,sans-serif;
+    color:#222;
+    background:#fff
+}
+
+.board{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column
+}
+
+/* HEADER */
+
+.banner{
+    background:linear-gradient(100deg,#B973AA 0%,#877DBE 100%);
+    padding:18px 28px;
+    min-height:100px;
+    display:flex;
+    align-items:center;
+    flex-shrink:0
+}
+
+.clock{
+    color:white;
+    font-size:clamp(42px,6vw,64px);
+    font-weight:700;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-1px
+}
+
+
+/* TABLE */
+
+.table-wrap{
+    flex:1;
+    padding-bottom:var(--footer-height,160px)
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    text-align:left
+}
+
+col.bus{
+    width:16%
+}
+
+col.destination{
+    width:54%
+}
+
+col.time{
+    width:30%
+}
+
+thead th{
+    font-size:clamp(22px,3.5vw,38px);
+    color:#59595f;
+    padding:18px 20px;
+    font-weight:700;
+    background:white;
+    border-bottom:1px solid #e4e4e7
+}
+
+thead th:last-child{
+    text-align:right
+}
+
+tbody tr:nth-child(odd){
+    background:#e7e7e9
+}
+
+tbody tr:nth-child(even){
+    background:#fff
+}
+
+tbody td{
+    vertical-align:top;
+    padding:24px 20px;
+    font-size:clamp(21px,3vw,30px);
+    font-weight:700;
+    line-height:1.25;
+    overflow-wrap:break-word
+}
+
+
+/* 54 GREY LINE BADGE */
+
+.route-badge{
+    display:inline-block;
+    color:#fff;
+    background:#6b6b6b;
+    border-radius:6px;
+    padding:6px 10px;
+    line-height:1;
+    font-weight:700
+}
+
+
+/* DIRECTION */
+
+.direction{
+    display:block;
+    font-size:.7em;
+    color:#65616d;
+    margin-top:10px;
+    font-weight:600
+}
+
+
+/* DESTINATION */
+
+.destination-name{
+    display:block
+}
+
+.stop-detail{
+    display:block;
+    color:#68666d;
+    font-size:.66em;
+    font-weight:500;
+    margin-top:16px;
+    line-height:1.4
+}
+
+
+/* DEPARTURE TIME */
+
+.departure{
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap
+}
+
+.remaining{
+    display:block;
+    color:#65517e;
+    font-size:.72em;
+    margin-top:12px;
+    font-weight:600
+}
+
+.next-label{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    background:#6b6b6b;
+    color:#fff;
+    border-radius:4px;
+    padding:4px 7px;
+    margin-top:12px
+}
+
+
+/* EMPTY / NO SERVICE */
+
+.empty td{
+    text-align:center;
+    padding:55px 24px;
+    font-weight:600;
+    white-space:normal
+}
+
+.empty small{
+    display:block;
+    font-size:.65em;
+    color:#666;
+    font-weight:400;
+    margin-top:12px
+}
+
+
+/* FOOTER */
+
+.footer{
+    position:fixed;bottom:0;left:0;width:100%;z-index:1000;background:#fff;
+    padding:22px 24px;
+    color:#68666d;
+    font-size:15px;
+    line-height:1.5;
+    border-top:1px solid #ddd
+}
+
+.footer strong{
+    display:block;
+    color:#56505f;
+    margin-bottom:6px;
+    font-size:16px
+}
+
+
+/* LARGE SCREENS */
+
+@media(min-width:1100px){
+
+    col.bus{
+        width:13%
+    }
+
+    col.destination{
+        width:62%
+    }
+
+    col.time{
+        width:25%
+    }
+
+    tbody td{
+        padding-top:28px;
+        padding-bottom:28px
+    }
+}
+
+
+/* SMALL SCREENS */
+
+@media(max-width:500px){
+
+    .banner{
+        min-height:82px;
+        padding:18px
+    }
+
+    thead th{
+        padding:15px 12px;
+        font-size:21px
+    }
+
+    tbody td{
+        padding:22px 12px;
+        font-size:20px
+    }
+
+    col.bus{
+        width:19%
+    }
+
+    col.destination{
+        width:51%
+    }
+
+    col.time{
+        width:30%
+    }
+
+    .direction{
+        font-size:12px
+    }
+
+    .footer{
+        font-size:13px;
+        padding:18px 14px
+    }
+
+    .remaining{
+        font-size:14px
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="board">
+
+
+<!-- CLOCK -->
+
+<header class="banner" aria-label="Current time">
+    <time id="clock" class="clock">--:--</time>
+</header>
+
+
+<!-- DEPARTURE BOARD -->
+
+<div class="table-wrap">
+
+<table aria-label="Upcoming Earlsdon Park buses, earliest departure first">
+
+<colgroup>
+    <col class="bus">
+    <col class="destination">
+    <col class="time">
+</colgroup>
+
+<thead>
+
+<tr>
+    <th scope="col">Bus</th>
+    <th scope="col">Destination</th>
+    <th scope="col">Time</th>
+</tr>
+
+</thead>
+
+<tbody id="departures">
+
+<tr class="empty">
+    <td colspan="3">
+        Loading departures...
+    </td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<strong id="timetable-label">
+    Scheduled departures · Earliest first
+</strong>
+
+This information is provided as a guide only and is not live bus tracking.
+Times are based on the published bus timetable and fixed timing points.
+Actual arrival times may vary. Please aim to arrive at your bus stop at
+least 5 minutes before the scheduled departure time shown.
+
+</footer>
+
+</main>
+
+
+<script src="bods_data.js" onerror="void 0"></script>
+<script>
+'use strict';
+const DATA=[{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"07:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"07:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"08:00","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"08:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"08:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"09:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"09:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"09:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"09:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"10:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"10:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"10:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"10:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"11:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"11:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"11:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"11:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"12:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"12:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"12:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"12:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"13:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"13:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"13:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"13:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"14:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"14:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"14:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"14:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"15:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"15:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"15:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"15:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"16:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"16:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"16:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"16:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"17:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"17:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"17:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"17:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"18:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"18:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"18:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"18:46","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"19:00","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"19:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"19:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"19:46","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"20:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"20:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"21:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"21:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"22:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"22:30","day":"sunday","overnight":false},{"code":"NWMPTJTM","route":"18","destination":"Coventry (Pool Meadow)","time":"23:16","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"18","destination":"Tile Hill South (via Canley)","time":"23:30","day":"sunday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"05:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"05:41","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"05:44","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"05:47","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"05:59","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"06:04","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"06:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"06:13","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"06:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"06:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"06:24","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"06:30","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"06:34","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"06:35","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"06:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"06:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"06:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"06:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"06:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"07:00","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"07:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"07:04","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"07:09","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"07:09","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"07:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"07:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"07:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"07:22","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"07:22","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"07:30","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"07:32","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"07:33","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"07:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"07:41","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"07:42","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"07:43","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"07:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"07:51","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"07:55","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"08:00","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"08:00","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"08:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"08:10","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"08:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"08:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"08:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"08:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"08:22","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"08:22","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"08:25","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"08:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"08:30","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"08:32","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"08:34","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14A","destination":"University of Warwick","time":"08:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"08:41","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"08:42","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"08:43","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"08:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"08:52","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"08:52","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"09:03","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"09:05","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"09:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"09:13","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"09:13","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"09:15","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"09:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"09:24","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"09:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"09:25","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"09:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"09:34","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"09:36","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"09:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"09:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"09:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"09:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"09:48","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"09:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"09:59","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"10:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"10:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"10:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"10:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"10:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"10:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"10:21","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"10:22","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"10:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"10:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"10:31","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"10:36","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"10:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"10:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"10:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"10:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"10:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"10:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"10:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"11:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"11:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"11:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"11:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"11:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"11:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"11:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"11:21","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"11:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"11:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"11:29","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"11:31","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"11:36","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"11:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"11:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"11:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"11:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"11:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"11:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"11:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"12:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"12:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"12:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"12:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"12:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"12:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"12:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"12:21","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"12:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"12:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"12:29","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"12:31","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"12:36","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"12:40","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"12:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"12:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"12:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"12:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"12:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"12:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"13:00","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"13:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"13:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"13:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"13:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"13:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"13:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"13:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"13:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"13:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"13:29","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"13:31","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"13:36","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"13:40","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"13:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"13:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"13:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"13:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"13:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"13:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"14:00","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"14:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"14:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"14:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"14:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"14:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"14:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"14:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"14:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"14:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"14:31","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"14:34","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"14:36","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"14:40","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"14:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"14:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"14:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"14:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"14:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"14:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"15:00","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"15:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"15:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"15:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"15:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"15:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"15:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"15:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"15:24","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"15:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"15:31","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"15:34","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"15:36","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"15:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"15:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"15:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"15:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"15:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"15:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"15:56","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"15:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"16:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"16:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"16:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"16:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"16:13","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"16:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"16:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"16:21","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"16:26","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"16:26","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"16:29","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"16:32","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"16:34","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"16:36","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"16:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"16:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"16:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"16:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"16:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"16:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"16:56","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"16:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"17:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"17:06","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"17:11","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"17:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"17:13","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"17:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"17:15","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"17:16","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"17:21","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"17:26","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"17:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"17:31","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"17:38","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"17:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"17:41","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"17:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"17:45","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"17:47","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"17:50","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"17:51","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"17:56","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"18:01","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"18:02","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"18:11","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"18:13","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"18:14","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"18:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"18:15","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"18:21","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"18:26","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"18:30","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"18:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"18:43","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"18:43","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"18:44","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"18:45","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"18:46","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"18:52","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"19:05","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"19:05","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"188","destination":"Solihull","time":"19:08","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"19:13","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"19:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"19:15","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"19:18","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"19:25","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"19:29","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"188","destination":"Coventry (Pool Meadow)","time":"19:37","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"19:39","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"19:41","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"19:44","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"19:45","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"19:53","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"20:05","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"20:09","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"20:10","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"20:12","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"20:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"20:30","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"20:35","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"20:39","day":"weekday","overnight":false},{"code":"NWMPTJTW","route":"51","destination":"University Hospital (via Longford)","time":"20:41","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"20:50","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"21:05","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"21:10","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"21:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"21:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"21:35","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"21:39","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"21:50","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"22:05","day":"weekday","overnight":false},{"code":"NWMPTJTP","route":"51","destination":"Pool Meadow Bus Station (Coventry)","time":"22:10","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"22:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"22:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"22:35","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"22:39","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"22:50","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6A","destination":"Tanyard Farm","time":"23:05","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"14","destination":"University of Warwick","time":"23:14","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6A","destination":"Coventry (Pool Meadow)","time":"23:20","day":"weekday","overnight":false},{"code":"NWMPTJTD","route":"6","destination":"Tanyard Farm","time":"23:35","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"14","destination":"Coventry (Pool Meadow)","time":"23:39","day":"weekday","overnight":false},{"code":"NWMPTJTM","route":"6","destination":"Coventry (Pool Meadow)","time":"23:50","day":"weekday","overnight":false}];
+const STOPS={'NWMPTJTP':{street:"Butts",direction:"towards Coventry"},'NWMPTJTW':{street:"Butts",direction:"towards University Hospital & Longford"},'NWMPTJTD':{street:"Vincent Street",direction:"towards Tile Hill South, Tanyard Farm, Solihull, Warwick Uni"},'NWMPTJTM':{street:"Vincent Street",direction:"towards Coventry"}};
+const clockFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const partFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function parts(d){const p=Object.fromEntries(partFmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));const date=`${p.year}-${p.month}-${p.day}`;return {date,day:new Date(date+'T12:00:00Z').getUTCDay(),seconds:Number(p.hour)*3600+Number(p.minute)*60+Number(p.second)};}
+function previousDate(date){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);}
+const BANK_DATES=new Set(['2026-12-26','2026-12-28','2027-01-01']);
+function dayType(date,day){if(date.slice(5)==='12-25')return 'closed';if(BANK_DATES.has(date))return date;return day===0?'sunday':day===6?'saturday':'weekday';}
+function ukStamp(g){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(g||'');return m?m[3]+'-'+m[2]+'-'+m[1]+' at '+m[4]:String(g||'');}
+function bodsUpcoming(now){const B=window.BODS_DATA;if(!B||!B.meta||now.date<B.meta.from_||now.date>B.meta.to)return null;
+ const seen=new Set(),all=[];for(const r of B.records){if(r.date!==now.date)continue;const [h,m]=r.time.split(':').map(Number),seconds=h*3600+m*60;if(seconds<now.seconds)continue;
+  const key=[r.code,r.route,r.destination,r.time].join('|');if(seen.has(key))continue;seen.add(key);all.push({code:r.code,route:r.route,destination:r.destination||'',time:r.time,seconds});}
+ return all.sort((a,b)=>a.seconds-b.seconds||a.route.localeCompare(b.route));}
+function upcoming(now){const live=bodsUpcoming(now);if(live){const l=document.getElementById('timetable-label');if(l)l.textContent='BODS timetable data \u00b7 updated '+ukStamp(window.BODS_DATA.meta.generated)+' \u00b7 Earliest first';return live;}
+ if(now.date.slice(5)==='12-25')return [];const today=dayType(now.date,now.day),prev=previousDate(now.date),pday=new Date(prev+'T12:00:00Z').getUTCDay(),yesterday=dayType(prev,pday);
+ const seen=new Set(),all=[];
+ for(const b of DATA){const [h,m]=b.time.split(':').map(Number),seconds=h*3600+m*60;
+  const valid= b.overnight ? b.day===yesterday && seconds>=now.seconds : b.day===today && seconds>=now.seconds;
+  if(!valid)continue;
+  const key=[b.code,b.route,b.destination,b.time,b.overnight].join('|');if(seen.has(key))continue;seen.add(key);all.push({...b,seconds});
+ }
+ return all.sort((a,b)=>a.seconds-b.seconds||a.route.localeCompare(b.route));
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function render(d=new Date()){
+ document.getElementById('clock').textContent=clockFmt.format(d);const now=parts(d),buses=upcoming(now),frag=document.createDocumentFragment();
+ if(!buses.length){const tr=el('tr',undefined,'empty'),td=el('td','No confirmed scheduled departures available at present.');td.colSpan=3;tr.append(td);frag.append(tr);}
+ buses.forEach((b,i)=>{const tr=el('tr'),r=el('td'),dest=el('td'),time=el('td',b.time,'departure'),stop=STOPS[b.code];
+ r.append(el('span',b.route,'route-badge'),el('span','• '+stop.direction,'direction'));
+ dest.append(el('span',b.destination,'destination-name'),el('span',stop.street,'stop-detail'));
+ const mins=Math.max(0,Math.ceil((b.seconds-now.seconds)/60));time.append(el('span',mins===0?'Due now':`${mins} min${mins===1?'':'s'}`,'remaining'));
+ if(i===0)time.append(el('span','NEXT BUS','next-label'));
+ tr.append(r,dest,time);frag.append(tr);});document.getElementById('departures').replaceChildren(frag);
+}
+const footer=document.querySelector('.footer');function sizeFooter(){document.documentElement.style.setProperty('--footer-height',(footer.offsetHeight+12)+'px');}
+sizeFooter();window.addEventListener('resize',sizeFooter);if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeFooter).observe(footer);
+render();setInterval(render,15000);
+</script></body></html>

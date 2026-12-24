@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>New Oscott Bus Departures</title>
+
+<style>
+
+*{
+    box-sizing:border-box
+}
+
+html,body{
+    margin:0;
+    min-height:100%;
+    width:100%
+}
+
+body{
+    font-family:Calibri,Arial,Helvetica,sans-serif;
+    color:#222;
+    background:#fff
+}
+
+.board{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column
+}
+
+/* HEADER */
+
+.banner{
+    background:linear-gradient(100deg,#B973AA 0%,#877DBE 100%);
+    padding:18px 28px;
+    min-height:100px;
+    display:flex;
+    align-items:center;
+    flex-shrink:0
+}
+
+.clock{
+    color:white;
+    font-size:clamp(42px,6vw,64px);
+    font-weight:700;
+    line-height:1;
+    font-variant-numeric:tabular-nums;
+    letter-spacing:-1px
+}
+
+
+/* TABLE */
+
+.table-wrap{
+    flex:1;
+    padding-bottom:var(--footer-height,160px)
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    text-align:left
+}
+
+col.bus{
+    width:16%
+}
+
+col.destination{
+    width:54%
+}
+
+col.time{
+    width:30%
+}
+
+thead th{
+    font-size:clamp(22px,3.5vw,38px);
+    color:#59595f;
+    padding:18px 20px;
+    font-weight:700;
+    background:white;
+    border-bottom:1px solid #e4e4e7
+}
+
+thead th:last-child{
+    text-align:right
+}
+
+tbody tr:nth-child(odd){
+    background:#e7e7e9
+}
+
+tbody tr:nth-child(even){
+    background:#fff
+}
+
+tbody td{
+    vertical-align:top;
+    padding:24px 20px;
+    font-size:clamp(21px,3vw,30px);
+    font-weight:700;
+    line-height:1.25;
+    overflow-wrap:break-word
+}
+
+
+/* 54 GREY LINE BADGE */
+
+.route-badge{
+    display:inline-block;
+    color:#fff;
+    background:#6b6b6b;
+    border-radius:6px;
+    padding:6px 10px;
+    line-height:1;
+    font-weight:700
+}
+
+
+/* DIRECTION */
+
+.direction{
+    display:block;
+    font-size:.7em;
+    color:#65616d;
+    margin-top:10px;
+    font-weight:600
+}
+
+
+/* DESTINATION */
+
+.destination-name{
+    display:block
+}
+
+.stop-detail{
+    display:block;
+    color:#68666d;
+    font-size:.66em;
+    font-weight:500;
+    margin-top:16px;
+    line-height:1.4
+}
+
+
+/* DEPARTURE TIME */
+
+.departure{
+    text-align:right;
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap
+}
+
+.remaining{
+    display:block;
+    color:#65517e;
+    font-size:.72em;
+    margin-top:12px;
+    font-weight:600
+}
+
+.next-label{
+    display:inline-block;
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    background:#6b6b6b;
+    color:#fff;
+    border-radius:4px;
+    padding:4px 7px;
+    margin-top:12px
+}
+
+
+/* EMPTY / NO SERVICE */
+
+.empty td{
+    text-align:center;
+    padding:55px 24px;
+    font-weight:600;
+    white-space:normal
+}
+
+.empty small{
+    display:block;
+    font-size:.65em;
+    color:#666;
+    font-weight:400;
+    margin-top:12px
+}
+
+
+/* FOOTER */
+
+.footer{
+    position:fixed;bottom:0;left:0;width:100%;z-index:1000;background:#fff;
+    padding:22px 24px;
+    color:#68666d;
+    font-size:15px;
+    line-height:1.5;
+    border-top:1px solid #ddd
+}
+
+.footer strong{
+    display:block;
+    color:#56505f;
+    margin-bottom:6px;
+    font-size:16px
+}
+
+
+/* LARGE SCREENS */
+
+@media(min-width:1100px){
+
+    col.bus{
+        width:13%
+    }
+
+    col.destination{
+        width:62%
+    }
+
+    col.time{
+        width:25%
+    }
+
+    tbody td{
+        padding-top:28px;
+        padding-bottom:28px
+    }
+}
+
+
+/* SMALL SCREENS */
+
+@media(max-width:500px){
+
+    .banner{
+        min-height:82px;
+        padding:18px
+    }
+
+    thead th{
+        padding:15px 12px;
+        font-size:21px
+    }
+
+    tbody td{
+        padding:22px 12px;
+        font-size:20px
+    }
+
+    col.bus{
+        width:19%
+    }
+
+    col.destination{
+        width:51%
+    }
+
+    col.time{
+        width:30%
+    }
+
+    .direction{
+        font-size:12px
+    }
+
+    .footer{
+        font-size:13px;
+        padding:18px 14px
+    }
+
+    .remaining{
+        font-size:14px
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main class="board">
+
+
+<!-- CLOCK -->
+
+<header class="banner" aria-label="Current time">
+    <time id="clock" class="clock">--:--</time>
+</header>
+
+
+<!-- DEPARTURE BOARD -->
+
+<div class="table-wrap">
+
+<table aria-label="Upcoming New Oscott buses, earliest departure first">
+
+<colgroup>
+    <col class="bus">
+    <col class="destination">
+    <col class="time">
+</colgroup>
+
+<thead>
+
+<tr>
+    <th scope="col">Bus</th>
+    <th scope="col">Destination</th>
+    <th scope="col">Time</th>
+</tr>
+
+</thead>
+
+<tbody id="departures">
+
+<tr class="empty">
+    <td colspan="3">
+        Loading departures...
+    </td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+<strong id="timetable-label">
+    Scheduled departures · Earliest first
+</strong>
+
+This information is provided as a guide only and is not live bus tracking.
+Times are based on the published bus timetable and fixed timing points.
+Actual arrival times may vary. Please aim to arrive at your bus stop at
+least 5 minutes before the scheduled departure time shown.
+
+</footer>
+
+</main>
+
+
+<script src="bods_data.js" onerror="void 0"></script>
+<script>
+'use strict';
+const DATA=[{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"07:30","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"08:01","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"08:09","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"08:38","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"08:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"09:16","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"09:34","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"09:46","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"10:16","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"10:16","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"10:45","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"10:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"11:13","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"11:22","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"11:43","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"11:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"12:13","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"12:23","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"12:41","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"12:53","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"13:11","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"13:23","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"13:41","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"13:53","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"14:11","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"14:22","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"14:41","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"14:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"15:11","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"15:22","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"15:42","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"15:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"16:14","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"16:22","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"16:44","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"16:52","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"17:14","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"17:21","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"17:47","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"17:51","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"18:18","day":"saturday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"18:20","day":"saturday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"10:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"11:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"12:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"13:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"14:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"15:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"16:07","day":"sunday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"17:07","day":"sunday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"06:49","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"07:13","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"07:15","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"07:43","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"07:53","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"08:11","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"08:20","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"08:41","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"08:55","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"09:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"09:25","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"09:42","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"09:55","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"10:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"10:25","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"10:42","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"10:54","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"11:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"11:24","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"11:42","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"11:54","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"12:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"12:24","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"12:42","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"12:54","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"13:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"13:24","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"13:42","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"13:55","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"14:12","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"14:26","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"14:41","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"14:56","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"15:10","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"15:27","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"15:43","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"15:58","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"16:15","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"16:29","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"16:45","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"16:59","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"17:19","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"17:35","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"17:51","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"18:02","day":"weekday","overnight":false},{"code":"NWMWAPTD","route":"66","destination":"Birmingham (via Erdington, Star City, Nechells)","time":"18:21","day":"weekday","overnight":false},{"code":"NWMPMATP","route":"66","destination":"Sutton Coldfield (via Boldmere)","time":"18:29","day":"weekday","overnight":false}];
+const STOPS={'NWMWAPTD':{street:"Fosseway Drive",direction:"towards Birmingham"},'NWMPMATP':{street:"Fosseway Drive",direction:"towards Sutton Coldfield"}};
+const clockFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+const partFmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+function parts(d){const p=Object.fromEntries(partFmt.formatToParts(d).filter(x=>x.type!=='literal').map(x=>[x.type,x.value]));const date=`${p.year}-${p.month}-${p.day}`;return {date,day:new Date(date+'T12:00:00Z').getUTCDay(),seconds:Number(p.hour)*3600+Number(p.minute)*60+Number(p.second)};}
+function previousDate(date){const d=new Date(date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10);}
+const BANK_DATES=new Set(['2026-12-26','2026-12-28','2027-01-01']);
+function dayType(date,day){if(date.slice(5)==='12-25')return 'closed';if(BANK_DATES.has(date))return date;return day===0?'sunday':day===6?'saturday':'weekday';}
+function ukStamp(g){const m=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(g||'');return m?m[3]+'-'+m[2]+'-'+m[1]+' at '+m[4]:String(g||'');}
+function bodsUpcoming(now){const B=window.BODS_DATA;if(!B||!B.meta||now.date<B.meta.from_||now.date>B.meta.to)return null;
+ const seen=new Set(),all=[];for(const r of B.records){if(r.date!==now.date)continue;const [h,m]=r.time.split(':').map(Number),seconds=h*3600+m*60;if(seconds<now.seconds)continue;
+  const key=[r.code,r.route,r.destination,r.time].join('|');if(seen.has(key))continue;seen.add(key);all.push({code:r.code,route:r.route,destination:r.destination||'',time:r.time,seconds});}
+ return all.sort((a,b)=>a.seconds-b.seconds||a.route.localeCompare(b.route));}
+function upcoming(now){const live=bodsUpcoming(now);if(live){const l=document.getElementById('timetable-label');if(l)l.textContent='BODS timetable data \u00b7 updated '+ukStamp(window.BODS_DATA.meta.generated)+' \u00b7 Earliest first';return live;}
+ if(now.date.slice(5)==='12-25')return [];const today=dayType(now.date,now.day),prev=previousDate(now.date),pday=new Date(prev+'T12:00:00Z').getUTCDay(),yesterday=dayType(prev,pday);
+ const seen=new Set(),all=[];
+ for(const b of DATA){const [h,m]=b.time.split(':').map(Number),seconds=h*3600+m*60;
+  const valid= b.overnight ? b.day===yesterday && seconds>=now.seconds : b.day===today && seconds>=now.seconds;
+  if(!valid)continue;
+  const key=[b.code,b.route,b.destination,b.time,b.overnight].join('|');if(seen.has(key))continue;seen.add(key);all.push({...b,seconds});
+ }
+ return all.sort((a,b)=>a.seconds-b.seconds||a.route.localeCompare(b.route));
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function render(d=new Date()){
+ document.getElementById('clock').textContent=clockFmt.format(d);const now=parts(d),buses=upcoming(now),frag=document.createDocumentFragment();
+ if(!buses.length){const tr=el('tr',undefined,'empty'),td=el('td','No confirmed scheduled departures available at present.');td.colSpan=3;tr.append(td);frag.append(tr);}
+ buses.forEach((b,i)=>{const tr=el('tr'),r=el('td'),dest=el('td'),time=el('td',b.time,'departure'),stop=STOPS[b.code];
+ r.append(el('span',b.route,'route-badge'),el('span','• '+stop.direction,'direction'));
+ dest.append(el('span',b.destination,'destination-name'),el('span',stop.street,'stop-detail'));
+ const mins=Math.max(0,Math.ceil((b.seconds-now.seconds)/60));time.append(el('span',mins===0?'Due now':`${mins} min${mins===1?'':'s'}`,'remaining'));
+ if(i===0)time.append(el('span','NEXT BUS','next-label'));
+ tr.append(r,dest,time);frag.append(tr);});document.getElementById('departures').replaceChildren(frag);
+}
+const footer=document.querySelector('.footer');function sizeFooter(){document.documentElement.style.setProperty('--footer-height',(footer.offsetHeight+12)+'px');}
+sizeFooter();window.addEventListener('resize',sizeFooter);if(typeof ResizeObserver!=='undefined')new ResizeObserver(sizeFooter).observe(footer);
+render();setInterval(render,15000);
+</script></body></html>

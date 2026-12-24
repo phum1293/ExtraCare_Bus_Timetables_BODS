@@ -1,0 +1,32 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMGJDJT",
+      "atco": "43000271401",
+      "name": "Farm Street (towards Birmingham)"
+    },
+    {
+      "code": "NWMGJDJW",
+      "atco": "43000271402",
+      "name": "Farm Street (towards Perry Beeches)"
+    },
+    {
+      "code": "NWMGJAGM",
+      "atco": "43000261101",
+      "name": "Newtown Police Station (towards Perry Common)"
+    },
+    {
+      "code": "NWMGJAGP",
+      "atco": "43000261102",
+      "name": "Newtown Police Station (towards Birmingham)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "Diamond Bus",
+    "Rotala"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

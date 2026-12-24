@@ -1,0 +1,20 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NTNAWPTJ",
+      "atco": "305000443LB",
+      "name": "Broadway (towards Rushden / Raunds)"
+    },
+    {
+      "code": "NTNAWPTG",
+      "atco": "305000443L",
+      "name": "Broadway opposite side (towards Northampton)"
+    }
+  ],
+  "search": [
+    "Stagecoach"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

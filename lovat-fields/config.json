@@ -1,0 +1,22 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "MLTDWPW",
+      "atco": "049004425514",
+      "name": "Pagoda Roundabout West (towards Magna Park, Bedford, Cranfield University)"
+    },
+    {
+      "code": "MLTDWTA",
+      "atco": "049004425515",
+      "name": "Pagoda Roundabout West (towards Central Milton Keynes)"
+    }
+  ],
+  "search": [
+    "Arriva Beds and Bucks",
+    "Uno",
+    "Arriva"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

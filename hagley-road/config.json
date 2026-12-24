@@ -1,0 +1,22 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMAPGMG",
+      "atco": "43000304601",
+      "name": "Meadow Road (towards Dudley, Stourbridge)"
+    },
+    {
+      "code": "NWMAPGMJ",
+      "atco": "43000304602",
+      "name": "Meadow Road (towards Birmingham)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "Diamond Bus",
+    "Rotala"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

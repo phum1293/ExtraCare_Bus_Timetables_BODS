@@ -1,0 +1,23 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMDWGMD",
+      "atco": "43000053302",
+      "name": "Riverside Close (towards Wood End, Coventry, University of Warwick)"
+    },
+    {
+      "code": "NWMDWGMA",
+      "atco": "43000053301",
+      "name": "Riverside Close (towards Willenhall, Longford, Middlemarch B Park, Rugby)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "National Express Coventry",
+    "Stagecoach",
+    "Diamond Bus"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

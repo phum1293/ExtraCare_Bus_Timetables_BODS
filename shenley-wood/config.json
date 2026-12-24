@@ -1,0 +1,21 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "MLTAGJGJ",
+      "atco": "049000005816",
+      "name": "Shenley Wood village (towards Bletchley)"
+    },
+    {
+      "code": "MLTAGTAG",
+      "atco": "049000005947",
+      "name": "Shenley Wood village (towards Woburn Sands)"
+    }
+  ],
+  "search": [
+    "Arriva Beds and Bucks",
+    "Arriva"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

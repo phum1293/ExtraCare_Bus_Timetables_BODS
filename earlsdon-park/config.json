@@ -1,0 +1,33 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMPTJTP",
+      "atco": "43000009301",
+      "name": "Butts (towards Coventry)"
+    },
+    {
+      "code": "NWMPTJTW",
+      "atco": "43000009302",
+      "name": "Butts (towards University Hospital & Longford)"
+    },
+    {
+      "code": "NWMPTJTD",
+      "atco": "43000009201",
+      "name": "Vincent Street (towards Tile Hill South, Tanyard Farm, Solihull, Warwick Uni)"
+    },
+    {
+      "code": "NWMPTJTM",
+      "atco": "43000009204",
+      "name": "Vincent Street (towards Coventry)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "National Express Coventry",
+    "Stagecoach",
+    "Diamond Bus"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

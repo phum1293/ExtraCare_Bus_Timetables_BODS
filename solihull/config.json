@@ -1,0 +1,12 @@
+{
+  "_help": "stops: your 8-character stop codes. 'atco' is optional (filled in from NaPTAN if left out). 'search' words are used to find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {"code": "NWMGDGTD", "atco": "43000145202", "name": "Trinity Way (towards Solihull)"},
+    {"code": "NWMGDGTA", "atco": "43000145201", "name": "Trinity Way (towards Birmingham)"},
+    {"code": "NWMADMTW", "atco": "43000146102", "name": "Jacey Road (towards Birmingham)"},
+    {"code": "NWMADMTP", "atco": "43000146101", "name": "Jacey Road (towards Solihull)"}
+  ],
+  "search": ["West Midlands Bus", "Diamond Bus"],
+  "admin_areas": [],
+  "noc": []
+}

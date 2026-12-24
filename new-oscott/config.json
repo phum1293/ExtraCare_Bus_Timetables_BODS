@@ -1,0 +1,22 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMWAPTD",
+      "atco": "43005602002",
+      "name": "Fosseway Drive (towards Birmingham)"
+    },
+    {
+      "code": "NWMPMATP",
+      "atco": "43005602001",
+      "name": "Fosseway Drive (towards Sutton Coldfield)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "Diamond Bus",
+    "Rotala"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

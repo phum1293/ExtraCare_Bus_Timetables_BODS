@@ -1,0 +1,22 @@
+{
+  "_help": "stops: your 8-character stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMAWDGW",
+      "atco": "43000365106",
+      "name": "Longbridge Island (towards Rednal, Rubery, Bromsgrove)"
+    },
+    {
+      "code": "NWMAWDGT",
+      "atco": "43000365105",
+      "name": "Longbridge Island (towards Birmingham, Rubery, Maypole)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "Diamond Bus",
+    "Rotala"
+  ],
+  "admin_areas": [],
+  "noc": []
+}

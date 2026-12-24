@@ -1,0 +1,28 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional (looked up from NaPTAN if missing). 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "BUCDMDAT",
+      "name": "The Beaconsfield Arms PH (adjacent)"
+    },
+    {
+      "code": "BUCDMDJP",
+      "name": "The Beaconsfield Arms PH (opposite)"
+    },
+    {
+      "code": "BUCDMDPA",
+      "name": "Hughenden Avenue (adjacent)"
+    },
+    {
+      "code": "BUCDMDJD",
+      "name": "Hughenden Avenue"
+    }
+  ],
+  "search": [
+    "Carousel Buses",
+    "Redline",
+    "Red Eagle"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
