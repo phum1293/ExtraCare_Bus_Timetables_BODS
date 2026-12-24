@@ -1,0 +1,71 @@
+name: Update selected folders
+
+on:
+  workflow_dispatch:
+    inputs:
+      folders:
+        description: "Folder names separated by spaces, e.g. hagley-road longbridge"
+        required: true
+      days:
+        description: "How many days to fetch"
+        required: true
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bus-times      # waits its turn if the main update is running
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch BODS data for the chosen folders
+        env:
+          BODS_API_KEY: ${{ secrets.BODS_API_KEY }}
+          FOLDERS: ${{ inputs.folders }}
+          DAYS: ${{ inputs.days }}
+        run: |
+          if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
+          rm -rf /tmp/gen && mkdir /tmp/gen
+          failed=0
+          for folder in $FOLDERS; do
+            echo ""
+            echo "=================== $folder ==================="
+            if [ ! -f "$folder/config.json" ]; then echo "No folder called $folder with a config.json - check the spelling."; failed=1; continue; fi
+            if (cd "$folder" && python ../bods_timetables_debug.py --config config.json --days "$DAYS"); then
+              mkdir -p "/tmp/gen/$folder" && cp "$folder/bods_data.js" "/tmp/gen/$folder/bods_data.js"
+            else
+              echo "FAILED: $folder"; failed=1
+            fi
+          done
+          exit $failed
+
+      - name: Commit and push changes
+        if: always()
+        run: |
+          git config user.name "bus-times-bot"
+          git config user.email "bus-times-bot@users.noreply.github.com"
+          if [ -z "$(ls -A /tmp/gen 2>/dev/null)" ]; then echo "No data files were produced."; exit 1; fi
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp -r /tmp/gen/. .
+            git add -- "*/bods_data.js"
+            if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
+            git commit -m "Update bus data ($FOLDERS) $(date -u +'%Y-%m-%d %H:%M UTC')"
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push failed (attempt $attempt), trying again..."
+            sleep 5
+          done
+          exit 1
+        env:
+          FOLDERS: ${{ inputs.folders }}
