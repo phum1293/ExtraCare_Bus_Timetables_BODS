@@ -1,0 +1,51 @@
+name: Update bus times
+
+on:
+  schedule:
+    - cron: "30 3 * * *"      # every day at 03:30 UTC (03:30 UK time in winter, 04:30 in summer)
+  workflow_dispatch:           # lets you press a "Run workflow" button by hand
+
+permissions:
+  contents: write              # lets the workflow commit the new bods_data.js files
+
+concurrency:
+  group: update-bus-times
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch BODS data for every location folder
+        env:
+          BODS_API_KEY: ${{ secrets.BODS_API_KEY }}
+        run: |
+          if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
+          failed=0
+          for script in */bods_timetables.py; do
+            dir=$(dirname "$script")
+            echo "=== $dir ==="
+            (cd "$dir" && python bods_timetables.py --config config.json --days 3) || { echo "FAILED: $dir"; failed=1; }
+          done
+          exit $failed
+
+      - name: Commit and push changes
+        if: always()
+        run: |
+          git config user.name "bus-times-bot"
+          git config user.email "bus-times-bot@users.noreply.github.com"
+          git add -- "*/bods_data.js"
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Update bus data $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase
+            git push
+          fi
