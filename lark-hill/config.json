@@ -1,0 +1,15 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NTMATWMJ",
+      "atco": "3390CL113",
+      "name": "Lark Hill Village (towards Clifton via QMC)"
+    }
+  ],
+  "search": [
+    "Nottingham City Transport"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
