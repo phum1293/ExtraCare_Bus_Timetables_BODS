@@ -41,11 +41,19 @@ jobs:
         run: |
           git config user.name "bus-times-bot"
           git config user.email "bus-times-bot@users.noreply.github.com"
-          git add -- "*/bods_data.js"
-          if git diff --cached --quiet; then
-            echo "Nothing changed."
-          else
+          # keep a copy of the freshly made data files
+          rm -rf /tmp/gen && mkdir /tmp/gen
+          for f in */bods_data.js; do mkdir -p "/tmp/gen/$(dirname "$f")"; cp "$f" "/tmp/gen/$f"; done
+          for attempt in 1 2 3; do
+            # start again from the latest version on GitHub, then lay our fresh data files on top
+            git fetch origin main
+            git reset --hard origin/main
+            cp -r /tmp/gen/. .
+            git add -- "*/bods_data.js"
+            if git diff --cached --quiet; then echo "Nothing changed."; exit 0; fi
             git commit -m "Update bus data $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git pull --rebase -X theirs
-            git push
-          fi
+            if git push origin HEAD:main; then exit 0; fi
+            echo "Push failed (attempt $attempt), trying again..."
+            sleep 5
+          done
+          exit 1
