@@ -1,0 +1,19 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional (looked up from NaPTAN if missing). 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "GLOGMAJW",
+      "name": "St Oswald's Village"
+    },
+    {
+      "code": "GLOAWTGD",
+      "name": "St Oswalds Park"
+    }
+  ],
+  "search": [
+    "Stagecoach West",
+    "Stagecoach"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
