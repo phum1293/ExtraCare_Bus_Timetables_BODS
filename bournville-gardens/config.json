@@ -1,0 +1,22 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "NWMATPAM",
+      "atco": "43000352302",
+      "name": "Bournville Lane / Bristol Road South (towards Birmingham)"
+    },
+    {
+      "code": "NWMATPAP",
+      "atco": "43000352303",
+      "name": "Bournville Lane (towards Frankley)"
+    }
+  ],
+  "search": [
+    "West Midlands Bus",
+    "Diamond Bus",
+    "Rotala"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
