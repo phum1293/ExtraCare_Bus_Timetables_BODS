@@ -2,7 +2,8 @@ name: Update bus times
 
 on:
   schedule:
-    - cron: "30 3 * * *"      # every day at 03:30 UTC
+    - cron: "23 1 * * *"      # every day at 01:23 UTC
+    - cron: "47 13 * * *"     # and again at 13:47 UTC, in case the first run is delayed
   workflow_dispatch:           # lets you press a "Run workflow" button by hand
 
 permissions:
@@ -22,7 +23,7 @@ jobs:
       - name: List the location folders
         id: f
         run: |
-          folders=$(for s in */bods_timetables.py; do dirname "$s"; done | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          folders=$(for s in */config.json; do dirname "$s"; done | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
           echo "$folders"
           echo "folders=$folders" >> "$GITHUB_OUTPUT"
 
@@ -46,7 +47,7 @@ jobs:
         working-directory: ${{ matrix.folder }}
         run: |
           if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
-          python bods_timetables.py --config config.json --days 3
+          python ../bods_timetables_debug.py --config config.json --days 3
       - uses: actions/upload-artifact@v4
         with:
           name: data-${{ matrix.folder }}
