@@ -29,7 +29,7 @@ jobs:
   fetch:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 180
     strategy:
       fail-fast: false         # one folder failing does not stop the others
       max-parallel: 19
@@ -57,7 +57,7 @@ jobs:
     needs: [list, fetch]
     if: always() && needs.list.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
