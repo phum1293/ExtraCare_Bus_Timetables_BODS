@@ -32,10 +32,7 @@
       "name": "Frenchay Campus Stop E"
     }
   ],
-  "search": [
-    "First Birstol",
-    "Bristol, Bath"
-  ],
+  "search": [],
   "admin_areas": [],
-  "noc": []
+  "noc": ["FBRI"]
 }
