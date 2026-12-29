@@ -1,0 +1,36 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "STANDA",
+      "atco": "2000G000400",
+      "name": "Evesham Bus Station A"
+    },
+    {
+      "code": "STANDB",
+      "atco": "2000G000401",
+      "name": "Evesham Bus Station B"
+    },
+    {
+      "code": "STANDC",
+      "atco": "2000G000402",
+      "name": "Evesham Bus Station C"
+    },
+    {
+      "code": "STANDD",
+      "atco": "2000G000403",
+      "name": "Evesham Bus Station D"
+    },
+    {
+      "code": "STANDE",
+      "atco": "2000G000404",
+      "name": "Evesham Bus Station E"
+    }
+  ],
+  "search": [
+    "Stagecoach",
+    "Diamond Bus"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
