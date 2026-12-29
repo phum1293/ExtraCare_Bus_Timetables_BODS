@@ -1,0 +1,18 @@
+{
+  "_help": "stops: your stop codes. 'code' must match the STOPS list in the board. 'atco' is the long national ID (optional). 'search' words and 'noc' operator codes find datasets on BODS.",
+  "stops": [
+    {
+      "code": "NWMGDMWP",
+      "atco": "43000168202",
+      "name": "Towards Solihull and Solihull Station"
+    },
+    {
+      "code": "NWMGDMWM",
+      "atco": "43000168201",
+      "name": "Towards Birmingham"
+    }
+  ],
+  "search": ["West Midlands Bus"],
+  "admin_areas": [],
+  "noc": ["WMBL","TNXB"]
+}
