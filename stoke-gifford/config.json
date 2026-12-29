@@ -1,0 +1,42 @@
+{
+  "_help": "stops: your stop codes. 'atco' is optional. 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
+  "stops": [
+    {
+      "code": "STOPA",
+      "atco": "0170SGP90682",
+      "name": "Frenchay Campus Stop A"
+    },
+    {
+      "code": "STOPA1",
+      "atco": "0170SGA01533",
+      "name": "Frenchay Campus Stop A1"
+    },
+    {
+      "code": "STOPB",
+      "atco": "0170SGP90683",
+      "name": "Frenchay Campus Stop B"
+    },
+    {
+      "code": "STOPC",
+      "atco": "0170SGP90684",
+      "name": "Frenchay Campus Stop C"
+    },
+    {
+      "code": "STOPD",
+      "atco": "0170SGP90685",
+      "name": "Frenchay Campus Stop D"
+    },
+    {
+      "code": "STOPE",
+      "atco": "0170SGP90686",
+      "name": "Frenchay Campus Stop E"
+    }
+  ],
+  "search": [
+    "First West of England",
+    "First Bus",
+    "Stagecoach"
+  ],
+  "admin_areas": [],
+  "noc": []
+}
