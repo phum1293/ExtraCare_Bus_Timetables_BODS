@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bus Boards Dashboard</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;width:100%}
+body{font-family:Calibri,Arial,Helvetica,sans-serif;color:#222;background:#fff}
+.banner{background:linear-gradient(100deg,#B973AA 0%,#877DBE 100%);padding:18px 28px;min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.title{color:#fff;font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1;letter-spacing:-1px}
+.clock{color:#fff;font-size:clamp(28px,4vw,44px);font-weight:700;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 20px;border-bottom:1px solid #e4e4e7;background:#fff}
+.tools input[type=text],.tools input[type=search]{font:inherit;font-size:18px;padding:10px 12px;border:1px solid #c9c9ce;border-radius:6px;color:#222;background:#fff}
+.tools input[type=search]{width:240px}
+.tools input.base{flex:1;min-width:280px}
+button{font:inherit;font-size:18px;font-weight:700;padding:10px 16px;border:0;border-radius:6px;color:#fff;background:#6b6b6b;cursor:pointer}
+button:hover{background:#59595f}
+button.go{background:#877DBE}
+button.go:hover{background:#6f65a8}
+button[disabled]{opacity:.35;cursor:default}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+col.name{width:24%}col.url{width:56%}col.open{width:20%}
+thead th{font-size:clamp(20px,2.6vw,30px);color:#59595f;padding:16px 20px;font-weight:700;background:#fff;border-bottom:1px solid #e4e4e7}
+thead th:last-child{text-align:right}
+tbody tr:nth-child(odd){background:#e7e7e9}
+tbody tr:nth-child(even){background:#fff}
+tbody td{padding:14px 20px;vertical-align:middle}
+td.name{font-size:clamp(20px,2.6vw,28px);font-weight:700}
+td.name small{display:block;font-size:15px;font-weight:400;color:#6b6b6b;margin-top:2px}
+td.url input{cursor:default;width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #c9c9ce;border-radius:6px;background:#fff;color:#222}
+td.url input.bad{border-color:#b3261e}
+td.open{text-align:right;white-space:nowrap}
+.note{padding:16px 24px 40px;color:#6b6b6b;font-size:16px;line-height:1.5}
+.note code{background:#e7e7e9;padding:2px 6px;border-radius:4px}
+.hide{display:none}
+@media (max-width:760px){col.name{width:30%}col.url{width:45%}col.open{width:25%}}
+</style>
+</head>
+<body>
+<header class="banner" aria-label="Bus boards dashboard">
+  <div class="title">Bus Boards</div>
+  <div class="clock" id="clock" aria-live="off">--:--</div>
+</header>
+
+<table style="margin-top:0">
+  <colgroup><col class="name"><col class="url"><col class="open"></colgroup>
+  <thead><tr><th>Location</th><th>Address (URL)</th><th>Open</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+const PRESET = {
+  "solihull": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/solihull/Solihull_Village_board.html",
+  "longbridge": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/longbridge/Longbridge_Island_board.html",
+  "wixams": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/wixams/Wixams_board.html",
+  "lark-hill": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/lark-hill/Lark_Hill_board.html",
+  "lovat-fields": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/lovat-fields/Lovat_Fields_board.html",
+  "shenley-wood": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/shenley-wood/Shenley_Wood_board.html",
+  "earlsdon-park": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/earlsdon-park/Earlsdon_Park_board.html",
+  "hughenden": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/hughenden/Hughenden_board.html",
+  "st-oswalds": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/st-oswalds/St_Oswalds_board.html",
+  "sunley-court": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/sunley-court/Sunley_Court_board.html",
+  "bournville-gardens": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/bournville-gardens/Bournville_Gardens_board.html",
+  "hagley-road": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/hagley-road/Hagley_Road_board.html",
+  "head-office": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/head-office/Head_Office_board.html",
+  "humber-court": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/humber-court/Humber_Court_board.html",
+  "new-oscott": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/new-oscott/New_Oscott_board.html",
+  "pannel-croft": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/pannel-croft/Pannel_Croft_board.html",
+  "rosewood-court": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/rosewood-court/Rosewood_Court_board.html",
+  "yates-court": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/yates-court/Yates_Court_board.html",
+  "stoke-gifford": "https://phum1293.github.io/ExtraCare_Bus_Timetables_BODS/stoke-gifford/Stoke_Gifford_board.html"
+};
+
+const SITES = [
+  {id:"solihull",label:"Solihull Village",file:"Solihull_Village_board.html"},
+  {id:"longbridge",label:"Longbridge Island",file:"Longbridge_Island_board.html"},
+  {id:"wixams",label:"Wixams",file:"Wixams_board.html"},
+  {id:"lark-hill",label:"Lark Hill",file:"Lark_Hill_board.html"},
+  {id:"lovat-fields",label:"Lovat Fields",file:"Lovat_Fields_board.html"},
+  {id:"shenley-wood",label:"Shenley Wood",file:"Shenley_Wood_board.html"},
+  {id:"earlsdon-park",label:"Earlsdon Park",file:"Earlsdon_Park_board.html"},
+  {id:"hughenden",label:"Hughenden",file:"Hughenden_board.html"},
+  {id:"st-oswalds",label:"St Oswalds",file:"St_Oswalds_board.html"},
+  {id:"sunley-court",label:"Sunley Court",file:"Sunley_Court_board.html"},
+  {id:"bournville-gardens",label:"Bournville Gardens",file:"Bournville_Gardens_board.html"},
+  {id:"hagley-road",label:"Hagley Road",file:"Hagley_Road_board.html"},
+  {id:"head-office",label:"Head Office",file:"Head_Office_board.html"},
+  {id:"humber-court",label:"Humber Court",file:"Humber_Court_board.html"},
+  {id:"new-oscott",label:"New Oscott",file:"New_Oscott_board.html"},
+  {id:"pannel-croft",label:"Pannel Croft",file:"Pannel_Croft_board.html"},
+  {id:"rosewood-court",label:"Rosewood Court",file:"Rosewood_Court_board.html"},
+  {id:"yates-court",label:"Yates Court",file:"Yates_Court_board.html"},
+  {id:"stoke-gifford",label:"Stoke Gifford",file:"Stoke_Gifford_board.html"}
+];
+
+const tbody = document.getElementById("rows");
+function valid(u) { return /^https?:\/\/\S+$/i.test(u); }
+
+SITES.forEach(s => {
+  const url = (PRESET[s.id] || "").trim();
+  const tr = document.createElement("tr");
+  tr.innerHTML = '<td class="name"></td><td class="url"><input type="text" readonly spellcheck="false"></td><td class="open"><button class="go">Open</button></td>';
+  tr.querySelector(".name").textContent = s.label;
+  const small = document.createElement("small"); small.textContent = s.id; tr.querySelector(".name").appendChild(small);
+  const input = tr.querySelector("input");
+  input.setAttribute("aria-label", "Address for " + s.label);
+  input.placeholder = "No address set";
+  input.value = url;
+  const btn = tr.querySelector("button");
+  btn.disabled = !valid(url);
+  btn.addEventListener("click", () => { if (valid(url)) window.open(url, "_blank", "noopener"); });
+  tbody.appendChild(tr);
+});
+
+function tick() {
+  const d = new Date();
+  document.getElementById("clock").textContent = d.toLocaleTimeString("en-GB", {hour:"2-digit", minute:"2-digit"});
+}
+tick(); setInterval(tick, 10000);
+</script>
+</body>
+</html>
