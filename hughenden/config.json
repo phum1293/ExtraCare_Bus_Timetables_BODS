@@ -22,11 +22,7 @@
       "atco": "040000003264"
     }
   ],
-  "search": [
-    "Carousel Buses",
-    "Redline",
-    "Red Eagle"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["CSLB", "REDE", "RLNE"]
 }
