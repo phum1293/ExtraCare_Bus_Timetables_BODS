@@ -317,6 +317,15 @@ def main():
     print("Stop calls matched before date filtering:",nres)
     rows=[dict(code=k[0],route=k[1],destination=k[2],date=k[3],time=k[4],overnight=k[5]) for k in sorted(recs,key=lambda k:(k[3],k[4],k[0],k[1]))]
     meta=dict(generated=dt.datetime.now().isoformat(timespec="minutes"),from_=dates[0].isoformat(),to=dates[-1].isoformat(),count=len(rows))
+    if not rows and os.path.exists(a.out):
+        # Safety: never replace a good file with an empty one.
+        try:
+            prev=json.loads(open(a.out,encoding="utf-8").read().split("=",1)[1].rstrip().rstrip(";"))
+            if prev.get("records") and prev["meta"]["to"]>=dates[0].isoformat():
+                print("WARNING: no departures found this run. KEEPING the existing",a.out,"(%d departures, covers up to %s)."%(len(prev["records"]),prev["meta"]["to"]))
+                return
+        except Exception as e:
+            print("Could not read the existing file to protect it:",e)
     with open(a.out,"w",encoding="utf-8") as f: f.write("window.BODS_DATA="+json.dumps(dict(meta=meta,records=rows),separators=(",",":"))+";\n")
     print("Wrote",a.out,"with",len(rows),"departures for",dates[0],"to",dates[-1])
 if __name__=="__main__":
