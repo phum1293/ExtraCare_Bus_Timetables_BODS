@@ -14,9 +14,8 @@
   ],
   "search": [
     "Arriva Beds and Bucks",
-    "Uno",
-    "Arriva"
+    "Uno"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": ["ARBB", "UNOE", "UNIB"]
 }
