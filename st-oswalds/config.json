@@ -4,10 +4,12 @@
     {
       "code": "GLOGMAJW",
       "name": "St Oswald's Village"
+      "atco": "1600GLB492"
     },
     {
       "code": "GLOAWTGD",
       "name": "St Oswalds Park"
+      "atco": "1600GL936"
     }
   ],
   "search": [
@@ -15,5 +17,5 @@
     "Stagecoach"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": ["SCGL"]
 }
