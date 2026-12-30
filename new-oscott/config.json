@@ -12,11 +12,7 @@
       "name": "Fosseway Drive (towards Sutton Coldfield)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "Diamond Bus",
-    "Rotala"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["TNXB", "WMBL"]
 }
