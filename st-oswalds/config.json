@@ -3,12 +3,12 @@
   "stops": [
     {
       "code": "GLOGMAJW",
-      "name": "St Oswald's Village"
+      "name": "St Oswald's Village",
       "atco": "1600GLB492"
     },
     {
       "code": "GLOAWTGD",
-      "name": "St Oswalds Park"
+      "name": "St Oswalds Park",
       "atco": "1600GL936"
     }
   ],
