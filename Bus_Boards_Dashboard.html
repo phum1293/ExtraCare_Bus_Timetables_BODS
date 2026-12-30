@@ -25,7 +25,6 @@ tbody tr:nth-child(odd){background:#e7e7e9}
 tbody tr:nth-child(even){background:#fff}
 tbody td{padding:14px 20px;vertical-align:middle}
 td.name{font-size:clamp(20px,2.6vw,28px);font-weight:700}
-td.name small{display:block;font-size:15px;font-weight:400;color:#6b6b6b;margin-top:2px}
 td.open{text-align:right;white-space:nowrap}
 .note{padding:16px 24px 40px;color:#6b6b6b;font-size:16px;line-height:1.5}
 .note code{background:#e7e7e9;padding:2px 6px;border-radius:4px}
@@ -89,7 +88,7 @@ details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
 </style>
 </head>
 <body>
-<header class="banner" aria-label="ExtraCare Digital Bus Boards Dashboard">
+<header class="banner" aria-label="Bus boards dashboard">
   <div class="title">Bus Boards</div>
   <div class="right">
     <button class="sum" id="sumBtn" type="button">View daily summary</button>
@@ -207,7 +206,6 @@ SITES.forEach(s => {
   const tr = document.createElement("tr");
   tr.innerHTML = '<td class="name"></td><td class="status"></td><td class="sum" title="Click for the daily summary"></td><td class="url"><button class="copy" type="button">Copy Bus Board URL</button></td><td class="open"><button class="go">Open</button></td>';
   tr.querySelector(".name").textContent = s.label;
-  const small = document.createElement("small"); small.textContent = s.id; tr.querySelector(".name").appendChild(small);
   const btn = tr.querySelector("button.go");
   btn.disabled = !valid(url);
   const cp = tr.querySelector("button.copy");
