@@ -3,19 +3,23 @@
   "stops": [
     {
       "code": "BUCDMDAT",
+      "atco": "040000003254",
       "name": "The Beaconsfield Arms PH (adjacent)"
     },
     {
       "code": "BUCDMDJP",
+      "atco": "040000003267",
       "name": "The Beaconsfield Arms PH (opposite)"
     },
     {
       "code": "BUCDMDPA",
       "name": "Hughenden Avenue (adjacent)"
+      "atco": "040000003277"
     },
     {
       "code": "BUCDMDJD",
       "name": "Hughenden Avenue"
+      "atco": "040000003264"
     }
   ],
   "search": [
@@ -24,5 +28,5 @@
     "Red Eagle"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": ["CSLB", "REDE", "RLNE"]
 }
