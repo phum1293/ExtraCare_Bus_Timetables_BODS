@@ -8,5 +8,5 @@
   ],
   "search": ["West Midlands Bus", "Diamond Bus"],
   "admin_areas": [],
-  "noc": []
+  "noc": ["TNXB", "WMBL"]
 }
