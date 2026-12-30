@@ -12,12 +12,7 @@
       "name": "Riverside Close (towards Willenhall, Longford, Middlemarch B Park, Rugby)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "National Express Coventry",
-    "Stagecoach",
-    "Diamond Bus"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["SCWW", "SCNH", "TNXB", "WMBL", "TCVW"]
 }
