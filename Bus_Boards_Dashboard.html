@@ -58,6 +58,9 @@ button.sum:hover{background:#f1ecf7}
 tbody tr:nth-child(odd) .chip{background:#f7f7f8}
 details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
 .why{font-size:15px;color:#6b6b6b;display:block;margin-top:2px}
+.sortbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 20px;border-bottom:1px solid #e4e4e7;background:#fff}
+.sortbar label{font-size:18px;font-weight:700;color:#59595f}
+.sortbar select{font:inherit;font-size:18px;padding:9px 12px;border:1px solid #c9c9ce;border-radius:6px;background:#fff;color:#222;min-width:260px;max-width:100%}
 @media (max-width:1000px){
   .banner{padding:14px 18px;min-height:0}
   #viewMain table,#viewMain tbody{display:block;width:100%}
@@ -96,6 +99,15 @@ details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
 
 <div id="viewMain">
 
+<div class="sortbar">
+  <label for="sortBy">Sort by</label>
+  <select id="sortBy">
+    <option value="default">Default order</option>
+    <option value="alpha">Location name (A to Z)</option>
+    <option value="newest">Last updated (newest first)</option>
+    <option value="issues">Summary (problems first)</option>
+  </select>
+</div>
 <table style="margin-top:0">
   <colgroup><col class="name"><col class="status"><col class="sum"><col class="url"><col class="open"></colgroup>
   <thead><tr><th>Location</th><th>Last updated</th><th>Summary</th><th>Bus board URL</th><th>Open</th></tr></thead>
@@ -209,6 +221,7 @@ SITES.forEach(s => {
   s.url = url;
   setStatus(s, "grey", valid(url) ? "Checking..." : "No address set");
   btn.addEventListener("click", () => { if (valid(url)) window.open(url, "_blank", "noopener"); });
+  s.tr = tr;
   tbody.appendChild(tr);
 });
 
@@ -244,6 +257,7 @@ async function check(s) {
     const g = t.match(/"generated":"([^"]+)"/), to = t.match(/"to":"([^"]+)"/), n = t.match(/"count":(\d+)/);
     if (!g) { setStatus(s, "red", "Data file unreadable"); return; }
     const when = new Date(g[1] + "Z");
+    s.updated = when.getTime();
     const hrs = (Date.now() - when.getTime()) / 36e5;
     const count = n ? +n[1] : null;
     const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/London"}).format(new Date());
@@ -270,8 +284,9 @@ async function loadConfig(s) {
 }
 async function checkAll() {
   s_checked = new Date();
-  await Promise.all(SITES.map(async s => { s.data = undefined; await Promise.all([check(s), loadConfig(s)]); if (s.data === undefined) s.data = null; }));
+  await Promise.all(SITES.map(async s => { s.data = undefined; s.updated = undefined; await Promise.all([check(s), loadConfig(s)]); if (s.data === undefined) s.data = null; }));
   renderSummary();
+  sortRows();
 }
 let s_checked = null;
 
@@ -346,6 +361,30 @@ function renderSummary() {
   document.getElementById("tally").textContent = ok + " OK, " + check + " to check, " + bad + " with problems";
   document.getElementById("whenChecked").textContent = s_checked ? "Checked " + ukStamp(s_checked) : "";
 }
+function sortRows() {
+  const mode = document.getElementById("sortBy").value;
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone:"Europe/London"}).format(new Date());
+  const name = (a, b) => a.label.localeCompare(b.label);
+  const list = SITES.map((s, i) => ({s, i, rank: assess(s, today).rank}));
+  list.sort((x, y) => {
+    if (mode === "alpha") return name(x.s, y.s);
+    if (mode === "newest") {
+      const a = x.s.updated, b = y.s.updated;
+      if (a === undefined && b === undefined) return name(x.s, y.s);
+      if (a === undefined) return 1;
+      if (b === undefined) return -1;
+      return b - a || name(x.s, y.s);
+    }
+    if (mode === "issues") return x.rank - y.rank || name(x.s, y.s);
+    return x.i - y.i;
+  });
+  list.forEach(o => tbody.appendChild(o.s.tr));
+}
+(function () {
+  const sel = document.getElementById("sortBy");
+  try { const v = localStorage.getItem("busBoardsSort"); if (v && [...sel.options].some(o => o.value === v)) sel.value = v; } catch (e) {}
+  sel.addEventListener("change", () => { try { localStorage.setItem("busBoardsSort", sel.value); } catch (e) {} sortRows(); });
+})();
 function show(view) {
   document.getElementById("viewMain").classList.toggle("hide", view !== "main");
   document.getElementById("viewSummary").classList.toggle("hide", view !== "summary");
