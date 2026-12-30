@@ -27,10 +27,7 @@
       "name": "Evesham Bus Station E"
     }
   ],
-  "search": [
-    "Stagecoach",
-    "Diamond Bus"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["SCWW","SCNH"]
 }
