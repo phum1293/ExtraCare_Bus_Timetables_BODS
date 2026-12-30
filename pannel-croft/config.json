@@ -22,11 +22,7 @@
       "name": "Newtown Police Station (towards Birmingham)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "Diamond Bus",
-    "Rotala"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["TNXB", "WMBL"]
 }
