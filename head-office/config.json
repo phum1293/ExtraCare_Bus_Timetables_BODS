@@ -22,12 +22,7 @@
       "name": "Hunters Close (towards Rugby, University of Warwick, Westwood Business Park)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "National Express Coventry",
-    "Stagecoach",
-    "Diamond Bus"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["SCWW", "SCNH", "TNXB", "WMBL", "TCVW"]
 }
