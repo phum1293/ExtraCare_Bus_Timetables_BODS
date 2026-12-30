@@ -12,11 +12,7 @@
       "name": "Bournville Lane (towards Frankley)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "Diamond Bus",
-    "Rotala"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["WMBL"]
 }
