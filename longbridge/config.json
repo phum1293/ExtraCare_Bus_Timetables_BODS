@@ -12,11 +12,7 @@
       "name": "Longbridge Island (towards Birmingham, Rubery, Maypole)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "Diamond Bus",
-    "Rotala"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["DIAM", "TNXB", "WMBL"]
 }
