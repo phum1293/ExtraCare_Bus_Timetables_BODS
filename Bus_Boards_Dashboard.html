@@ -12,16 +12,13 @@ body{font-family:Calibri,Arial,Helvetica,sans-serif;color:#222;background:#fff}
 .title{color:#fff;font-size:clamp(32px,5vw,56px);font-weight:700;line-height:1;letter-spacing:-1px}
 .clock{color:#fff;font-size:clamp(28px,4vw,44px);font-weight:700;font-variant-numeric:tabular-nums}
 .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;padding:16px 20px;border-bottom:1px solid #e4e4e7;background:#fff}
-.tools input[type=text],.tools input[type=search]{font:inherit;font-size:18px;padding:10px 12px;border:1px solid #c9c9ce;border-radius:6px;color:#222;background:#fff}
-.tools input[type=search]{width:240px}
-.tools input.base{flex:1;min-width:280px}
 button{font:inherit;font-size:18px;font-weight:700;padding:10px 16px;border:0;border-radius:6px;color:#fff;background:#6b6b6b;cursor:pointer}
 button:hover{background:#59595f}
 button.go{background:#877DBE}
 button.go:hover{background:#6f65a8}
 button[disabled]{opacity:.35;cursor:default}
 table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
-col.name{width:17%}col.status{width:19%}col.sum{width:17%}col.url{width:32%}col.open{width:15%}
+col.name{width:20%}col.status{width:22%}col.sum{width:20%}col.url{width:24%}col.open{width:14%}
 thead th{font-size:clamp(20px,2.6vw,30px);color:#59595f;padding:16px 20px;font-weight:700;background:#fff;border-bottom:1px solid #e4e4e7}
 thead th:last-child{text-align:right}
 tbody tr:nth-child(odd){background:#e7e7e9}
@@ -29,14 +26,11 @@ tbody tr:nth-child(even){background:#fff}
 tbody td{padding:14px 20px;vertical-align:middle}
 td.name{font-size:clamp(20px,2.6vw,28px);font-weight:700}
 td.name small{display:block;font-size:15px;font-weight:400;color:#6b6b6b;margin-top:2px}
-td.url .wrap{display:flex;gap:8px;align-items:center}
-td.url input{cursor:default;flex:1;min-width:0;width:100%;font:inherit;font-size:17px;padding:10px 12px;border:1px solid #c9c9ce;border-radius:6px;background:#fff;color:#222}
-td.url input.bad{border-color:#b3261e}
 td.open{text-align:right;white-space:nowrap}
 .note{padding:16px 24px 40px;color:#6b6b6b;font-size:16px;line-height:1.5}
 .note code{background:#e7e7e9;padding:2px 6px;border-radius:4px}
 .hide{display:none}
-button.copy{font-size:16px;padding:10px 12px;white-space:nowrap;min-width:92px}
+button.copy{font-size:16px;padding:10px 14px;white-space:nowrap;min-width:190px}
 button.copy.done{background:#2e9d57}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;font-size:18px;font-weight:700;padding:12px 22px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:10}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -75,6 +69,7 @@ details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
   #viewMain td.status{grid-area:status}
   #viewMain td.sum{grid-area:sum}
   #viewMain td.url{grid-area:url}
+  #viewMain td.url button.copy{width:100%}
   #viewSummary table,#viewSummary tbody{display:block;width:100%}
   #viewSummary thead{display:none}
   #viewSummary tbody tr{display:block;padding:14px 16px}
@@ -86,7 +81,6 @@ details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
 @media (max-width:480px){
   button{font-size:16px;padding:9px 12px}
   button.copy{min-width:0}
-  td.url input{font-size:15px}
   .banner .right{width:100%;justify-content:space-between}
 }
 </style>
@@ -104,7 +98,7 @@ details summary{cursor:pointer;color:#6f65a8;font-size:15px;margin-top:4px}
 
 <table style="margin-top:0">
   <colgroup><col class="name"><col class="status"><col class="sum"><col class="url"><col class="open"></colgroup>
-  <thead><tr><th>Location</th><th>Last updated</th><th>Summary</th><th>Address (URL)</th><th>Open</th></tr></thead>
+  <thead><tr><th>Location</th><th>Last updated</th><th>Summary</th><th>Bus board URL</th><th>Open</th></tr></thead>
   <tbody id="rows"></tbody>
 </table>
 </div>
@@ -176,15 +170,18 @@ function toast(msg) {
   t.textContent = msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
 }
-async function copyUrl(url, label, btn, input) {
+async function copyUrl(url, label, btn) {
   let ok = false;
   try { await navigator.clipboard.writeText(url); ok = true; } catch (e) {}
   if (!ok) {
-    try { input.removeAttribute("readonly"); input.select(); input.setSelectionRange(0, url.length); ok = document.execCommand("copy"); }
-    catch (e) {} finally { input.setAttribute("readonly", ""); input.blur(); }
+    const ta = document.createElement("textarea");
+    ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-9999px;top:0";
+    document.body.appendChild(ta);
+    try { ta.select(); ta.setSelectionRange(0, url.length); ok = document.execCommand("copy"); }
+    catch (e) {} finally { document.body.removeChild(ta); }
   }
   if (ok) {
-    toast("URL copied: " + label);
+    toast("Bus board URL copied: " + label);
     const old = btn.textContent; btn.textContent = "Copied"; btn.classList.add("done");
     setTimeout(() => { btn.textContent = old; btn.classList.remove("done"); }, 1800);
   } else {
@@ -196,19 +193,16 @@ function valid(u) { return /^https?:\/\/\S+$/i.test(u); }
 SITES.forEach(s => {
   const url = (PRESET[s.id] || "").trim();
   const tr = document.createElement("tr");
-  tr.innerHTML = '<td class="name"></td><td class="status"></td><td class="sum" title="Click for the daily summary"></td><td class="url"><div class="wrap"><input type="text" readonly spellcheck="false"><button class="copy" type="button">Copy URL</button></div></td><td class="open"><button class="go">Open</button></td>';
+  tr.innerHTML = '<td class="name"></td><td class="status"></td><td class="sum" title="Click for the daily summary"></td><td class="url"><button class="copy" type="button">Copy Bus Board URL</button></td><td class="open"><button class="go">Open</button></td>';
   tr.querySelector(".name").textContent = s.label;
   const small = document.createElement("small"); small.textContent = s.id; tr.querySelector(".name").appendChild(small);
-  const input = tr.querySelector("input");
-  input.setAttribute("aria-label", "Address for " + s.label);
-  input.placeholder = "No address set";
-  input.value = url;
   const btn = tr.querySelector("button.go");
   btn.disabled = !valid(url);
   const cp = tr.querySelector("button.copy");
   cp.disabled = !valid(url);
-  cp.setAttribute("aria-label", "Copy " + s.label + " URL");
-  cp.addEventListener("click", () => copyUrl(url, s.label, cp, input));
+  cp.setAttribute("aria-label", "Copy " + s.label + " bus board URL");
+  cp.title = valid(url) ? url : "No address set";
+  cp.addEventListener("click", () => copyUrl(url, s.label, cp));
   s.statusCell = tr.querySelector("td.status");
   s.sumCell = tr.querySelector("td.sum");
   s.sumCell.addEventListener("click", () => show("summary"));
