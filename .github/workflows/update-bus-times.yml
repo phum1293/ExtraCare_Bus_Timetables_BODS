@@ -18,17 +18,31 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       folders: ${{ steps.f.outputs.folders }}
+      skip: ${{ steps.f.outputs.skip }}
     steps:
-      - uses: actions/checkout@v4
-      - name: List the location folders
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+      - name: Check whether today's update has already run
         id: f
+        env:
+          EVENT: ${{ github.event_name }}
         run: |
+          skip=false
+          if [ "$EVENT" = "schedule" ]; then
+            last=$(git log -1 --format=%cs --grep="^Update bus data [0-9]")
+            today=$(date -u +%F)
+            echo "Last nightly update commit: ${last:-none}   Today (UTC): $today"
+            if [ "$last" = "$today" ]; then skip=true; echo "Already updated today - skipping this run."; fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
           folders=$(for s in */config.json; do dirname "$s"; done | python3 -c "import sys,json; print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
           echo "$folders"
           echo "folders=$folders" >> "$GITHUB_OUTPUT"
 
   fetch:
     needs: list
+    if: needs.list.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     strategy:
@@ -37,8 +51,8 @@ jobs:
       matrix:
         folder: ${{ fromJson(needs.list.outputs.folders) }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - name: Fetch BODS data for ${{ matrix.folder }}
@@ -48,7 +62,7 @@ jobs:
         run: |
           if [ -z "$BODS_API_KEY" ]; then echo "The BODS_API_KEY secret is missing."; exit 1; fi
           python ../bods_timetables_debug.py --config config.json --days 3
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: data-${{ matrix.folder }}
           path: ${{ matrix.folder }}/bods_data.js
@@ -56,12 +70,12 @@ jobs:
 
   publish:
     needs: [list, fetch]
-    if: always() && needs.list.result == 'success'
+    if: always() && needs.list.result == 'success' && needs.list.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v6
         with:
           pattern: data-*
           path: /tmp/gen
