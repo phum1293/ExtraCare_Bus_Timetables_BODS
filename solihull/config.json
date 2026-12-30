@@ -6,7 +6,7 @@
     {"code": "NWMADMTW", "atco": "43000146102", "name": "Jacey Road (towards Birmingham)"},
     {"code": "NWMADMTP", "atco": "43000146101", "name": "Jacey Road (towards Solihull)"}
   ],
-  "search": ["West Midlands Bus", "Diamond Bus"],
+  "search": [],
   "admin_areas": [],
   "noc": ["TNXB", "WMBL"]
 }
