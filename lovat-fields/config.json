@@ -12,10 +12,7 @@
       "name": "Pagoda Roundabout West (towards Central Milton Keynes)"
     }
   ],
-  "search": [
-    "Arriva Beds and Bucks",
-    "Uno"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["ARBB", "UNOE", "UNIB"]
 }
