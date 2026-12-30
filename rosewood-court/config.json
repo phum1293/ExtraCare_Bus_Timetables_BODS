@@ -16,5 +16,5 @@
     "Stagecoach"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": ["SCNH", "SCWW"]
 }
