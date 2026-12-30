@@ -10,7 +10,7 @@ The key is read from the environment (or typed at a hidden prompt) and is never
 written to any file. Output: bods_data.js (read by the departure board page).
 Standard library only (Python 3.9+).
 """
-import argparse, csv, urllib.error, datetime as dt, getpass, io, json, os, re, sys, urllib.parse, urllib.request, zipfile
+import time, argparse, csv, urllib.error, datetime as dt, getpass, io, json, os, re, sys, urllib.parse, urllib.request, zipfile
 import xml.etree.ElementTree as ET
 
 API = "https://data.bus-data.dft.gov.uk/api/v1/dataset/"
@@ -202,6 +202,7 @@ def parse_file(xml_bytes,wanted):
     return out,names
 
 # ---------- BODS fetching ----------
+RETRY_DELAYS=[5,20,60]   # seconds to wait before each retry of a failed request
 def http(url,key=None,binary=False):
     """GET a URL. The key is sent as BODS's api_key parameter and also as a Token header.
     Errors are re-raised WITHOUT the key so nothing secret is ever printed."""
@@ -211,14 +212,22 @@ def http(url,key=None,binary=False):
     hdr={"User-Agent":"bods-board/1.0"}
     if key and "bus-data.dft.gov.uk" in url: hdr["Authorization"]="Token "+key
     req=urllib.request.Request(full,headers=hdr)
-    try:
-        with urllib.request.urlopen(req,timeout=120) as r:
-            b=r.read(); return b if binary else b.decode("utf-8","replace")
-    except urllib.error.HTTPError as e:
-        body=e.read()[:300].decode("utf-8","replace")
-        raise RuntimeError("HTTP %s from %s -- %s"%(e.code,url.split("?")[0],body)) from None
-    except urllib.error.URLError as e:
-        raise RuntimeError("Network problem for %s -- %s"%(url.split("?")[0],e.reason)) from None
+    delays=RETRY_DELAYS
+    for attempt in range(len(delays)+1):
+        try:
+            with urllib.request.urlopen(req,timeout=120) as r:
+                b=r.read(); return b if binary else b.decode("utf-8","replace")
+        except urllib.error.HTTPError as e:
+            body=e.read()[:300].decode("utf-8","replace")
+            err=RuntimeError("HTTP %s from %s -- %s"%(e.code,url.split("?")[0],body))
+            retry=e.code in (429,500,502,503,504)
+        except urllib.error.URLError as e:
+            err=RuntimeError("Network problem for %s -- %s"%(url.split("?")[0],e.reason)); retry=True
+        except (TimeoutError,ConnectionError,OSError) as e:
+            err=RuntimeError("Network problem for %s -- %s"%(url.split("?")[0],type(e).__name__)); retry=True
+        if not retry or attempt==len(delays): raise err from None
+        print("  (attempt %d failed: %s -- retrying in %ds)"%(attempt+1,str(err)[:90],delays[attempt]),flush=True)
+        time.sleep(delays[attempt])
 def list_datasets(key,searches,admin_areas,noc):
     seen={}
     queries=[]
@@ -268,7 +277,7 @@ def main():
         atco[v]=c
     wanted=set(atco)
     print('Looking for stops:',', '.join('%s=%s'%(c,a) for a,c in atco.items()))
-    rawhits={a:0 for a in wanted}; nxml=0; nres=0
+    rawhits={a:0 for a in wanted}; nxml=0; nres=0; skipped=0
     files=[]
     if a.offline:
         for fn in sorted(os.listdir(a.offline)):
@@ -280,7 +289,7 @@ def main():
         for d in ds:
             url=d.get("url") or d.get("dataset_url")
             try: data=http(url,key,True)
-            except Exception as e: print("  skip",d.get("id"),d.get("name"),e); continue
+            except Exception as e: print("  skip",d.get("id"),d.get("name"),e); skipped+=1; continue
             if a.keep_xml:
                 os.makedirs(a.keep_xml,exist_ok=True); open(os.path.join(a.keep_xml,f"{d['id']}.bin"),"wb").write(data)
             files.append((str(d.get("id")),data))
@@ -312,11 +321,12 @@ def main():
                             s=depart; ov=False; day=d
                         hh,mm=s//3600,(s%3600)//60
                         recs[(atco[at],line,dest,day.isoformat(),f"{hh:02d}:{mm:02d}",ov)]=1
+    if skipped: print("WARNING: %d dataset(s) could NOT be downloaded, so some services may be missing."%skipped)
     print("Checked %d XML file(s)."%nxml)
     for a_,n in rawhits.items(): print("  stop %s (%s): appears %d time(s) in the raw data"%(atco[a_],a_,n))
     print("Stop calls matched before date filtering:",nres)
     rows=[dict(code=k[0],route=k[1],destination=k[2],date=k[3],time=k[4],overnight=k[5]) for k in sorted(recs,key=lambda k:(k[3],k[4],k[0],k[1]))]
-    meta=dict(generated=dt.datetime.now().isoformat(timespec="minutes"),from_=dates[0].isoformat(),to=dates[-1].isoformat(),count=len(rows))
+    meta=dict(generated=dt.datetime.now().isoformat(timespec="minutes"),from_=dates[0].isoformat(),to=dates[-1].isoformat(),count=len(rows),skipped=skipped)
     if not rows and os.path.exists(a.out):
         # Safety: never replace a good file with an empty one.
         try:
