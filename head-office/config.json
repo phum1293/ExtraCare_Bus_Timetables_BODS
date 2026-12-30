@@ -29,5 +29,5 @@
     "Diamond Bus"
   ],
   "admin_areas": [],
-  "noc": []
+  "noc": ["SCWW", "SCNH", "TNXB", "WMBL", "TCVW"]
 }
