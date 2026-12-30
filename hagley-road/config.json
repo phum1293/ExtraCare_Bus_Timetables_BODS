@@ -12,13 +12,7 @@
       "name": "Meadow Road (towards Birmingham)"
     }
   ],
-  "search": [
-    "West Midlands Bus",
-    "National Express",
-    "Travel West Midlands",
-    "Diamond Bus",
-    "Rotala"
-  ],
+  "search": [],
   "admin_areas": [],
   "noc": ["TNXB"]
 }
