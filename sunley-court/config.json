@@ -1,19 +1,9 @@
 {
-  "_help": "stops: your stop codes. 'atco' is optional (looked up from NaPTAN if missing). 'search' words find datasets on BODS; add operator names or 'noc' codes if a service is missing.",
   "stops": [
-    {
-      "code": "NTNDPWJM",
-      "name": "Sunley Court (Adjacent)"
-    },
-    {
-      "code": "NTNDPWJP",
-      "name": "Sunley Court (Opposite)"
-    }
+    { "code": "NTNDPWJM", "atco": "305000658PL", "name": "Sunley Court (towards Kettering)" },
+    { "code": "NTNDPWJP", "atco": "305000658PR", "name": "Sunley Court (towards Desborough, Market Harborough, Corby)" }
   ],
-  "search": [
-    "Stagecoach Midlands",
-    "Stagecoach"
-  ],
+  "search": [],
   "admin_areas": [],
-  "noc": []
+  "noc": ["SCNH", "SCWW"]
 }
